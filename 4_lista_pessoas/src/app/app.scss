@@ -1,0 +1,186 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  background: #606060;
+  color: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 14%);
+}
+
+.menu-button {
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  color: #fff;
+}
+
+.menu-button mat-icon {
+  font-size: 19px;
+}
+
+.brand {
+  width: 112px;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+.search-field {
+  width: min(360px, 42vw);
+  margin: 8px 0 0 8px;
+}
+
+.search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.search-field .mat-mdc-text-field-wrapper {
+  height: 38px;
+  background: #777;
+}
+
+.search-field .mat-mdc-form-field-infix {
+  min-height: 38px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+
+.search-field input,
+.search-field mat-label,
+.search-field mat-icon {
+  color: #fff;
+}
+
+.search-field mat-icon {
+  margin-right: 4px;
+}
+
+.page-content {
+  width: min(100% - 48px, 1060px);
+  margin: 0 auto;
+  padding: 20px 0 80px;
+}
+
+.page-content h1 {
+  margin: 0 0 12px 12px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.user-list {
+  display: grid;
+  gap: 8px;
+}
+
+.user-card {
+  display: grid;
+  grid-template-columns: 40px minmax(160px, 1fr) minmax(180px, 1fr) 40px;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 8px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.person-icon {
+  justify-self: center;
+  color: #666;
+  font-size: 19px;
+}
+
+.user-name,
+.user-email {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-button {
+  justify-self: end;
+  color: #666;
+}
+
+.edit-button mat-icon {
+  font-size: 19px;
+}
+
+.state-card {
+  display: flex;
+  min-height: 96px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  color: #666;
+}
+
+.empty-state mat-icon {
+  color: #888;
+}
+
+.error-state {
+  flex-wrap: wrap;
+  color: #b3261e;
+}
+
+.add-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  background: #ef3838 !important;
+  color: #fff !important;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 8px;
+  }
+
+  .brand {
+    width: 92px;
+  }
+
+  .search-field {
+    flex: 1;
+    width: auto;
+    margin-left: 0;
+  }
+
+  .page-content {
+    width: calc(100% - 24px);
+    padding-top: 16px;
+  }
+
+  .user-card {
+    grid-template-columns: 30px minmax(0, 1fr) 40px;
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .user-email {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 6px;
+    color: #666;
+    font-size: 12px;
+  }
+
+  .edit-button {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .add-button {
+    right: 16px;
+    bottom: 16px;
+  }
+}

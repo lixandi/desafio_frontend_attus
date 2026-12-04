@@ -1,0 +1,63 @@
+<header class="topbar">
+  <button mat-icon-button class="menu-button" aria-label="Abrir menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="brand">USUÁRIOS</span>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Pesquisar por nome</mat-label>
+    <input matInput [formControl]="searchControl" type="search" aria-label="Pesquisar usuários por nome">
+  </mat-form-field>
+</header>
+
+<main class="page-content">
+  <h1>Usuários cadastrados</h1>
+
+  @if (loading()) {
+    <div class="state-card" role="status">
+      <mat-spinner diameter="32"></mat-spinner>
+      <span>Carregando usuários...</span>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="state-card error-state" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button mat-button type="button" (click)="retry()">Tentar novamente</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="state-card empty-state">
+      <mat-icon>person_search</mat-icon>
+      <span>Nenhum usuário encontrado.</span>
+    </div>
+  } @else {
+    <section class="user-list" aria-label="Lista de usuários">
+      @for (user of users(); track user.id) {
+        <article class="user-card">
+          <mat-icon class="person-icon" aria-hidden="true">person</mat-icon>
+          <strong class="user-name">{{ user.name }}</strong>
+          <span class="user-email">{{ user.email }}</span>
+          <button
+            mat-icon-button
+            class="edit-button"
+            type="button"
+            [attr.aria-label]="'Editar ' + user.name"
+            (click)="openUserDialog(user)"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+        </article>
+      }
+    </section>
+  }
+</main>
+
+<button
+  mat-fab
+  color="warn"
+  class="add-button"
+  type="button"
+  aria-label="Adicionar novo usuário"
+  (click)="openUserDialog()"
+>
+  <mat-icon>add</mat-icon>
+</button>

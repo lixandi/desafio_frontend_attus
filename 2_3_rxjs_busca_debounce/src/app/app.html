@@ -1,0 +1,46 @@
+<main class="search-page">
+  <section class="search-card" aria-labelledby="page-title">
+    <p class="eyebrow">RxJS · busca reativa</p>
+    <h1 id="page-title">Encontre o que procura</h1>
+    <p class="description">
+      Digite um termo. A busca será feita após 500 ms sem novas alterações.
+    </p>
+
+    <label for="search-term">Termo de busca</label>
+    <input
+      id="search-term"
+      type="search"
+      [formControl]="searchControl"
+      placeholder="Ex.: Angular"
+      autocomplete="off"
+    />
+
+    <ng-container *ngIf="state$ | async as state">
+      <p *ngIf="state.debouncing" class="message" role="status">
+        Aguardando você terminar de digitar...
+      </p>
+      <p *ngIf="state.loading" class="message" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        Buscando...
+      </p>
+      <p *ngIf="state.error" class="message error" role="alert">
+        {{ state.error }}
+      </p>
+
+      <ul
+        *ngIf="!state.loading && !state.debouncing && !state.error && state.results.length > 0"
+        class="results"
+        aria-label="Resultados da busca"
+      >
+        <li *ngFor="let result of state.results">{{ result }}</li>
+      </ul>
+
+      <p
+        *ngIf="state.term && !state.loading && !state.debouncing && !state.error && state.results.length === 0"
+        class="message"
+      >
+        Nenhum resultado encontrado.
+      </p>
+    </ng-container>
+  </section>
+</main>

@@ -1,0 +1,48 @@
+<main class="page">
+  <section class="todo-card" aria-labelledby="page-title">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Exercício de estado global</p>
+        <h1 id="page-title">Lista de tarefas</h1>
+      </div>
+      <button class="reload-button" type="button" (click)="reloadTodos()">Carregar novamente</button>
+    </header>
+
+    @if (loading$ | async) {
+      <p class="status" role="status">Carregando tarefas...</p>
+    }
+
+    @if (error$ | async; as error) {
+      <div class="error" role="alert">
+        <strong>Não foi possível carregar as tarefas.</strong>
+        <p>{{ error }}</p>
+      </div>
+    }
+
+    @if (pendingTodos$ | async; as pendingTodos) {
+      <p class="summary">{{ pendingTodos.length }} tarefa(s) pendente(s)</p>
+    }
+
+    @if (todos$ | async; as todos) {
+      @if (todos.length === 0 && !(loading$ | async) && !(error$ | async)) {
+        <p class="empty-state">Nenhuma tarefa foi retornada.</p>
+      } @else {
+        <ul class="todo-list">
+          @for (todo of todos; track todo.id) {
+            <li class="todo-item" [class.todo-item--complete]="todo.completed">
+              <label>
+                <input
+                  type="checkbox"
+                  [checked]="todo.completed"
+                  (change)="toggleTodo(todo.id)"
+                >
+                <span>{{ todo.title }}</span>
+              </label>
+              <span class="todo-status">{{ todo.completed ? 'Concluída' : 'Pendente' }}</span>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+</main>
